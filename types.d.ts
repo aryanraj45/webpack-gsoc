@@ -3393,7 +3393,7 @@ declare interface Configuration {
 		| "verbose";
 
 	/**
-	 * Environment to build for. An array of environments to build for all of them when possible.
+	 * Environment to build for. An array of environments to build for all of them when possible. Use "universal" for the explicit browser/worker/node portability contract.
 	 */
 	target?: string | false | string[];
 
@@ -19431,7 +19431,7 @@ declare interface WebpackOptionsNormalized {
 	stats: StatsValue;
 
 	/**
-	 * Environment to build for. An array of environments to build for all of them when possible.
+	 * Environment to build for. An array of environments to build for all of them when possible. Use "universal" for the explicit browser/worker/node portability contract.
 	 */
 	target?: string | false | string[];
 

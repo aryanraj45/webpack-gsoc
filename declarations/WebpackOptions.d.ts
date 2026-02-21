@@ -730,7 +730,7 @@ export type WarningFilterItemTypes =
 	| string
 	| import("../lib/stats/DefaultStatsPresetPlugin").WarningFilterFn;
 /**
- * Environment to build for. An array of environments to build for all of them when possible.
+ * Environment to build for. An array of environments to build for all of them when possible. Use "universal" for the explicit browser/worker/node portability contract.
  */
 export type Target = string[] | false | string;
 /**
@@ -1031,7 +1031,7 @@ export interface WebpackOptions {
 	 */
 	stats?: StatsValue;
 	/**
-	 * Environment to build for. An array of environments to build for all of them when possible.
+	 * Environment to build for. An array of environments to build for all of them when possible. Use "universal" for the explicit browser/worker/node portability contract.
 	 */
 	target?: Target;
 	/**
@@ -3983,7 +3983,7 @@ export interface WebpackOptionsNormalized {
 	 */
 	stats: StatsValue;
 	/**
-	 * Environment to build for. An array of environments to build for all of them when possible.
+	 * Environment to build for. An array of environments to build for all of them when possible. Use "universal" for the explicit browser/worker/node portability contract.
 	 */
 	target?: Target;
 	/**

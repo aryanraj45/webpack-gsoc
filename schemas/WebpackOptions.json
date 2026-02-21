@@ -5765,7 +5765,7 @@
       "deprecated": true
     },
     "Target": {
-      "description": "Environment to build for. An array of environments to build for all of them when possible.",
+      "description": "Environment to build for. An array of environments to build for all of them when possible. Use \"universal\" for the explicit browser/worker/node portability contract.",
       "anyOf": [
         {
           "type": "array",
