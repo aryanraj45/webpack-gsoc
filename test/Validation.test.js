@@ -2,6 +2,8 @@
 
 require("./helpers/warmup-webpack");
 
+const path = require("path");
+
 describe("Validation", () => {
 	const createTestCase = (name, config, fn, only) => {
 		it(`should fail validation for ${name}`, () => {
@@ -904,5 +906,51 @@ describe("Validation", () => {
 			   -> Options object for splitting chunks into smaller chunks."
 		`)
 		);
+	});
+
+	it("should report actionable diagnostics for unsupported universal built-ins", () => {
+		const webpack = require("..");
+
+		const compiler = webpack({
+			mode: "development",
+			context: path.resolve(
+				__dirname,
+				"configCases/target/universal-builtins-policy"
+			),
+			entry: "./index.js",
+			target: "universal",
+			experiments: {
+				outputModule: true
+			},
+			output: {
+				path: path.resolve(__dirname, "js/validation-universal-builtins"),
+				module: true,
+				chunkLoading: "universal"
+			},
+			optimization: {
+				minimize: false
+			}
+		});
+
+		return new Promise((resolve, reject) => {
+			compiler.run((err, stats) => {
+				compiler.close(() => {});
+				if (err) return reject(err);
+				if (!stats) return reject(new Error("Missing compilation stats"));
+
+				const errors = stats.toJson({ all: false, errors: true }).errors;
+				expect(Array.isArray(errors)).toBe(true);
+				expect(errors).toEqual(
+					expect.arrayContaining([
+						expect.objectContaining({
+							message: expect.stringContaining(
+								'configuration.target: "universal" does not support built-in module "child_process"'
+							)
+						})
+					])
+				);
+				resolve();
+			});
+		});
 	});
 });
