@@ -2,6 +2,26 @@
   "version": "0.2",
   "language": "en",
   "words": [
+    "typst",
+    "webworker",
+    "rerunnable",
+    "gantt",
+    "Libertinus",
+    "midblue",
+    "polyfilling",
+    "pagebreak",
+    "Lexend",
+    "Noto",
+    "fafc",
+    "proofbox",
+    "gsoc",
+    "glanceable",
+    "asciinema",
+    "setuid",
+    "codegen",
+    "Rspack",
+    "mmdc",
+    "univerasl",
     "absolutify",
     "abortable",
     "acircular",
@@ -367,6 +387,9 @@
     "test/statsCases/**",
     "test/fixtures/**",
     "test/memoryLimitCases/**",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    ".planning/proposal/proposal.pdf",
+    ".planning/proposal/**/*.png",
+    "demo/DEMO_SCRIPT.md"
   ]
 }
