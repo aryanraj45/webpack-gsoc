@@ -100,3 +100,33 @@ yarn test:base cases/userLogic.test.js
 - Add new test cases in the appropriate folder.
 - Use Jest assertions and mocks for consistency.
 - Run `yarn test` before pushing changes to validate functionality.
+
+## Universal Proof Matrix
+
+- Local rerun commands by runtime lane:
+  - `yarn test:universal:proof:ci --runtime browser`
+  - `yarn test:universal:proof:ci --runtime worker`
+  - `yarn test:universal:proof:ci --runtime node`
+- Full local matrix rerun command:
+  - `yarn test:universal:proof`
+- CI artifact location and filename:
+  - Job: `universal-proof-matrix`
+  - Artifact: `universal-proof-matrix-${runtime}`
+  - File: `artifacts/universal-proof-matrix.json`
+- Fast failure triage:
+  - Open the artifact JSON and inspect `lanes`.
+  - Use the lane `runtime` field to identify the failing runtime quickly.
+  - Use `fixture` and `command` to rerun the exact failing scenario locally.
+
+## Universal Performance Pack
+
+- Local rerun command:
+  - `yarn benchmark:universal:pack`
+- CI rerun command:
+  - `yarn benchmark:universal:pack:ci`
+- Artifact location and filename:
+  - File: `artifacts/universal-performance-pack.json`
+- Fast inspection:
+  - Check `metrics.bundleSizeDeltaBytes` for baseline vs universal bundle delta.
+  - Check `metrics.startupOverheadMs` for averaged runtime startup overhead.
+  - Check `comparisons` for per-runtime browser/worker/node startup deltas.
