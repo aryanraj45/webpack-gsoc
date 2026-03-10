@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>webpack target:"universal" — Browser + Worker Proof</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			body {
+				font-family: "Cascadia Code", "Fira Code", "Consolas", monospace;
+				background: #0d1117;
+				color: #c9d1d9;
+				padding: 32px;
+			}
+			h1 {
+				color: #58a6ff;
+				font-size: 18px;
+				margin-bottom: 4px;
+			}
+			.subtitle {
+				color: #8b949e;
+				font-size: 13px;
+				margin-bottom: 24px;
+			}
+			.bundle-path {
+				display: inline-block;
+				background: #161b22;
+				border: 1px solid #30363d;
+				border-radius: 4px;
+				padding: 2px 8px;
+				font-size: 12px;
+				color: #7ee787;
+				margin-bottom: 24px;
+			}
+			.log {
+				background: #161b22;
+				border: 1px solid #30363d;
+				border-radius: 6px;
+				padding: 16px;
+				font-size: 14px;
+				line-height: 1.8;
+				white-space: pre;
+				min-height: 200px;
+			}
+			.log .env-node {
+				color: #3fb950;
+			}
+			.log .env-browser {
+				color: #58a6ff;
+			}
+			.log .env-worker {
+				color: #f0883e;
+			}
+			.log .dim {
+				color: #484f58;
+			}
+			.log .err {
+				color: #f85149;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>webpack target:"universal" — Environment Proof</h1>
+		<p class="subtitle">
+			Same bundle file loaded in Browser main thread + Web Worker
+		</p>
+		<div class="bundle-path">dist/universal-bundle.mjs</div>
+
+		<div class="log" id="log"></div>
+
+		<script type="module">
+			const log = document.getElementById("log");
+
+			function addLine(cls, text) {
+				const span = document.createElement("span");
+				span.className = cls;
+				span.textContent = text + "\n";
+				log.appendChild(span);
+			}
+
+			// ── Browser: import the universal bundle directly ──
+			addLine("dim", "[browser] Loading dist/universal-bundle.mjs ...");
+			try {
+				const { getEnvironment } = await import("./dist/universal-bundle.mjs");
+				const env = getEnvironment();
+				addLine(
+					"env-browser",
+					`[browser] Detected: ${env.name} — ${env.detail}`
+				);
+			} catch (e) {
+				addLine("err", `[browser] FAILED: ${e.message}`);
+			}
+
+			// ── Web Worker: load the SAME bundle in a worker thread ──
+			addLine(
+				"dim",
+				"[worker]  Loading dist/universal-bundle.mjs via worker-runner.js ..."
+			);
+			try {
+				const worker = new Worker("./worker-runner.js", { type: "module" });
+				worker.onmessage = (e) => {
+					const env = e.data;
+					addLine(
+						"env-worker",
+						`[worker]  Detected: ${env.name} — ${env.detail}`
+					);
+					addLine("dim", "");
+					addLine(
+						"dim",
+						"Done. Same file, two environments. Open DevTools Network tab to verify."
+					);
+				};
+				worker.onerror = (e) => {
+					addLine("err", `[worker]  FAILED: ${e.message}`);
+				};
+			} catch (e) {
+				addLine("err", `[worker]  FAILED: ${e.message}`);
+			}
+		</script>
+	</body>
+</html>
