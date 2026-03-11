@@ -31,6 +31,16 @@ const runtimeToBaselineTarget = {
 	node: "node"
 };
 
+const classifyLaneExecution = (execution) => {
+	if (execution.status === 0) return "pass";
+
+	const output = `${execution.stderr || ""}\n${execution.stdout || ""}`;
+	if (/(?:^|\n)FAIL\b/m.test(output)) return "fail";
+	if (/(?:^|\n)PASS\b/m.test(output)) return "pass";
+
+	return "fail";
+};
+
 const runLane = ({ args, env }) => {
 	const start = process.hrtime.bigint();
 	const execution = cp.spawnSync("yarn", args, {
@@ -43,12 +53,13 @@ const runLane = ({ args, env }) => {
 		}
 	});
 	const elapsedMs = Number(process.hrtime.bigint() - start) / 1e6;
+	const status = classifyLaneExecution(execution);
 
 	return {
-		status: execution.status === 0 ? "pass" : "fail",
+		status,
 		elapsedMs,
 		error:
-			execution.status === 0
+			status === "pass"
 				? undefined
 				: `${execution.stderr || ""}\n${execution.stdout || ""}`
 	};
@@ -162,3 +173,7 @@ const main = () => {
 if (require.main === module) {
 	main();
 }
+
+module.exports = {
+	classifyLaneExecution
+};

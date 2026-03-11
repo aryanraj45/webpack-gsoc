@@ -1,15 +1,12 @@
 it("exposes universal adapter with lane-specific flags", () => {
 	const adapter = __webpack_require__.ua;
 
-	expect(adapter).toEqual(
-		expect.objectContaining({
-			runtime: expect.stringMatching(/node|worker|dom|unknown/),
-			isNode: expect.any(Boolean),
-			isWorker: expect.any(Boolean),
-			isDOM: expect.any(Boolean),
-			capabilities: expect.any(Object)
-		})
-	);
+	expect(typeof adapter).toBe("object");
+	expect(adapter.runtime).toMatch(/node|worker|dom|unknown/);
+	expect(typeof adapter.isNode).toBe("boolean");
+	expect(typeof adapter.isWorker).toBe("boolean");
+	expect(typeof adapter.isDOM).toBe("boolean");
+	expect(typeof adapter.capabilities).toBe("object");
 
 	expect(adapter.isNode).toBe(adapter.runtime === "node");
 	expect(adapter.isWorker).toBe(adapter.runtime === "worker");

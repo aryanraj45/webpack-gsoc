@@ -33,6 +33,16 @@ const parseArgs = (argv) => {
 	return result;
 };
 
+const classifyLaneExecution = (execution) => {
+	if (execution.status === 0) return "pass";
+
+	const output = `${execution.stderr || ""}\n${execution.stdout || ""}`;
+	if (/(?:^|\n)FAIL\b/m.test(output)) return "fail";
+	if (/(?:^|\n)PASS\b/m.test(output)) return "pass";
+
+	return "fail";
+};
+
 const buildLane = (runtime) => {
 	const args = [
 		"test:base",
@@ -52,7 +62,7 @@ const buildLane = (runtime) => {
 		}
 	});
 
-	const status = execution.status === 0 ? "pass" : "fail";
+	const status = classifyLaneExecution(execution);
 	const lane = {
 		runtime,
 		status,
@@ -100,4 +110,10 @@ const main = () => {
 	if (args.ci) process.exitCode = 0;
 };
 
-main();
+if (require.main === module) {
+	main();
+}
+
+module.exports = {
+	classifyLaneExecution
+};

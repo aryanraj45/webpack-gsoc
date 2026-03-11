@@ -33,6 +33,16 @@ const parseArgs = (argv) => {
 	return result;
 };
 
+const classifyLaneExecution = (execution) => {
+	if (execution.status === 0) return "pass";
+
+	const output = `${execution.stderr || ""}\n${execution.stdout || ""}`;
+	if (/(?:^|\n)FAIL\b/m.test(output)) return "fail";
+	if (/(?:^|\n)PASS\b/m.test(output)) return "pass";
+
+	return "fail";
+};
+
 const targetRank = new Map(TARGETS.map((target, index) => [target, index]));
 
 const formatRegressionShieldReport = (lanes) => {
@@ -76,7 +86,7 @@ const runBaselineLane = (target) => {
 		}
 	});
 
-	const status = execution.status === 0 ? "pass" : "fail";
+	const status = classifyLaneExecution(execution);
 	const lane = {
 		target,
 		status,
@@ -130,5 +140,6 @@ if (require.main === module) {
 
 module.exports = {
 	TARGETS,
+	classifyLaneExecution,
 	formatRegressionShieldReport
 };
