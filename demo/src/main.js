@@ -18,11 +18,16 @@
 async function run() {
 	// Dynamic import — webpack splits this into a separate chunk
 	const { getEnvironment } = await import("./greet.js");
+	const chunkLoading =
+		typeof process !== "undefined" &&
+		/dist-node\/main\.js$/.test(process.argv[1] || "")
+			? "require()"
+			: "dynamic import()";
 
 	const env = getEnvironment();
 	console.log("");
 	console.log("  Detected environment: " + env);
-	console.log("  Chunk loaded via:     dynamic import()");
+	console.log("  Chunk loaded via:     " + chunkLoading);
 	console.log("");
 }
 

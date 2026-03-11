@@ -29,8 +29,5 @@ package-lock.json
 /demo/*.webm
 /demo/*.mp4
 
-# proposal page previews (generated)
-/.planning/proposal/page-previews/
-
 # generated proof/test artifacts
 /artifacts/

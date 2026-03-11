@@ -26,7 +26,6 @@ demo/
 ├── index.html              # Minimal browser + worker proof page
 ├── worker-runner.js        # Web Worker loader for universal bundle
 │
-├── DEMO_SCRIPT.md          # Video recording guide
 └── BUILD.md                # This file
 ```
 

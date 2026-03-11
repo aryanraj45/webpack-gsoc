@@ -14,7 +14,7 @@ module.exports = {
 	mode: "none",
 
 	// ============================================================
-	// THE KEY LINE — this is what this whole GSoC proposal is about
+	// THE KEY LINE — this enables a bundle that runs everywhere
 	//   target: "universal" tells webpack to emit a bundle that
 	//   works in Node.js, browser, AND Web Worker simultaneously.
 	//   Before this patch, this option did not exist.
