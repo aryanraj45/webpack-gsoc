@@ -50,7 +50,10 @@ export default defineConfig([
 		"!examples/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,md}",
 		"!examples/**/webpack.config.{js,cjs,mjs}",
 		"!examples/**/test.filter.js",
-		"!examples/**/internals/**/*.js"
+		"!examples/**/internals/**/*.js",
+
+		// Ignore demo directory (standalone demo app, not part of webpack core)
+		"demo/**/*"
 	]),
 	{
 		ignores: ["lib/**/*.runtime.js", "hot/*.js"],
