@@ -22,3 +22,15 @@
 .eslintcache
 .cspellcache
 package-lock.json
+
+# demo build outputs
+/demo/dist/
+/demo/dist-*/
+/demo/*.webm
+/demo/*.mp4
+
+# proposal page previews (generated)
+/.planning/proposal/page-previews/
+
+# generated proof/test artifacts
+/artifacts/
